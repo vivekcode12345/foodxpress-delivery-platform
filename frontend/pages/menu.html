@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Menu - Food Delivery</title>
+	<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+	<header class="topbar">
+		<div class="topbar-brand"></div>
+		<nav class="topbar-nav">
+			<a href="/pages/index.html">Home</a>
+			<a data-user-only="true" href="/pages/orders.html">Orders</a>
+			<a class="active" href="/pages/menu.html">Menu</a>
+			<a data-user-only="true" href="/pages/cart.html" style="position: relative;">
+				Cart
+				<span id="cartBadge" class="badge" style="display: none; position: absolute; top: -8px; right: -12px; background: #e74c3c; color: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold;">0</span>
+			</a>
+			<a id="adminNavLink" href="/pages/admin.html" style="display:none;">Admin</a>
+		</nav>
+		<div class="topbar-actions">
+			<span id="roleBadge" class="role-badge"></span>
+			<button id="logoutBtn" class="secondary topbar-logout">Logout</button>
+		</div>
+	</header>
+
+	<main class="container app-layout">
+		<aside class="sidebar card">
+			<h2 class="section-title">Filters</h2>
+			<p class="filter-label">MENU CATEGORIES</p>
+			<div class="filter-list">
+				<label><input type="radio" name="menuCategory" value="all" checked /> All Items</label>
+				<label><input type="radio" name="menuCategory" value="pizza" /> Pizza</label>
+				<label><input type="radio" name="menuCategory" value="burger" /> Burger</label>
+				<label><input type="radio" name="menuCategory" value="biryani" /> Biryani</label>
+				<label><input type="radio" name="menuCategory" value="noodle" /> Noodles</label>
+				<label><input type="radio" name="menuCategory" value="dessert" /> Dessert</label>
+			</div>
+
+			<hr class="divider" />
+
+			<p class="filter-label">PRICE RANGE (Rs.)</p>
+			<div class="form-grid">
+				<div>
+					<label for="minMenuPriceInput">Min Price</label>
+					<input type="number" id="minMenuPriceInput" min="0" value="0" placeholder="0" />
+				</div>
+				<div>
+					<label for="maxMenuPriceInput">Max Price</label>
+					<input type="number" id="maxMenuPriceInput" min="0" value="10000" placeholder="10000" />
+				</div>
+				<button type="button" id="applyMenuPriceFilterBtn" class="full">Search</button>
+			</div>
+
+			<hr class="divider" />
+
+			<h2 class="section-title">Quick Access</h2>
+			<div class="filter-list quick-links">
+				<a href="/pages/index.html">Restaurants</a>
+				<a data-user-only="true" href="/pages/cart.html">Cart</a>
+				<a data-user-only="true" href="/pages/orders.html">Orders</a>
+			</div>
+
+			<hr class="divider" />
+
+			<section id="adminMenuPanel">
+				<h2 class="section-title">Admin: Add Menu Item</h2>
+				<p class="small-text">Item current selected restaurant me add hoga.</p>
+				<form id="addMenuItemForm" class="form-grid">
+					<div class="full">
+						<label for="itemName">Item Name</label>
+						<input type="text" id="itemName" placeholder="e.g., Margherita Pizza" required />
+					</div>
+					<div class="full">
+						<label for="itemPrice">Price (Rs.)</label>
+						<input type="number" id="itemPrice" min="1" step="0.01" placeholder="499" required />
+					</div>
+					<div class="full">
+						<label for="itemImage">Item Image (Upload from your system)</label>
+						<input type="file" id="itemImage" accept="image/*" />
+					</div>
+					<button type="submit" class="full">Add Menu Item</button>
+				</form>
+				<div id="adminMenuMsg" class="message"></div>
+			</section>
+		</aside>
+
+		<section class="content-area">
+			<div class="section-head">
+				<h1>Featured Menu</h1>
+			</div>
+			<div id="msg" class="message"></div>
+			<div id="menuList" class="grid"></div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div><strong>FoodXpress</strong> - Manage menu items and keep the catalog fresh.</div>
+		<div>Admins can update images, users can browse and order easily.</div>
+	</footer>
+
+	<script src="/js/common.js"></script>
+	<script src="/js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Admin Dashboard - Food Delivery</title>
+	<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+	<header class="topbar">
+		<div class="topbar-brand"></div>
+		<nav class="topbar-nav">
+			<a href="/pages/index.html">Home</a>
+			<a data-user-only="true" href="/pages/cart.html">Cart</a>
+			<a id="adminNavLink" class="active" href="/pages/admin.html">Admin</a>
+		</nav>
+		<div class="topbar-actions">
+			<span id="roleBadge" class="role-badge"></span>
+			<span id="welcome" class="small-text"></span>
+			<button id="logoutBtn" class="secondary topbar-logout">Logout</button>
+		</div>
+	</header>
+
+	<main class="container app-layout">
+		<aside class="sidebar card">
+			<h2 class="section-title">Admin Controls</h2>
+			<p class="small-text">Review all user orders and update status.</p>
+			<div class="filter-list quick-links">
+				<a href="/pages/index.html">Manage Restaurants</a>
+				<a href="/pages/menu.html">Manage Menu</a>
+			</div>
+		</aside>
+
+		<section class="content-area">
+			<div class="section-head">
+				<h1>All Customer Orders</h1>
+			</div>
+			<div id="msg" class="message"></div>
+			<div id="adminOrdersList" class="grid"></div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div><strong>FoodXpress Admin</strong> - Review, approve, or cancel customer orders.</div>
+		<div>Manage operations with complete visibility into users and items.</div>
+	</footer>
+
+	<script src="/js/common.js"></script>
+	<script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Orders - Food Delivery</title>
+	<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+	<header class="topbar">
+		<div class="topbar-brand"></div>
+		<nav class="topbar-nav">
+			<a href="/pages/index.html">Restaurants</a>
+			<a data-user-only="true" class="active" href="/pages/orders.html">Orders</a>
+			<a data-user-only="true" href="/pages/cart.html">Cart</a>
+			<a id="adminNavLink" href="/pages/admin.html" style="display:none;">Admin</a>
+		</nav>
+		<div class="topbar-actions">
+			<span id="roleBadge" class="role-badge"></span>
+			<button id="logoutBtn" class="secondary topbar-logout">Logout</button>
+		</div>
+	</header>
+
+	<main class="container app-layout">
+		<aside class="sidebar card">
+			<h2 class="section-title">Quick Access</h2>
+			<div class="filter-list quick-links">
+				<a href="/pages/index.html">Restaurants</a>
+				<a data-user-only="true" href="/pages/cart.html">Cart</a>
+			</div>
+		</aside>
+
+		<section class="content-area">
+			<div class="section-head">
+				<h1>My Order History</h1>
+			</div>
+			<div id="msg" class="message"></div>
+			<div id="ordersList" class="grid"></div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div><strong>FoodXpress</strong> - Track order progress and approvals in one place.</div>
+		<div>Your latest order status appears here after admin action.</div>
+	</footer>
+
+	<script src="/js/common.js"></script>
+	<script src="/js/orders.js"></script>
+</body>
+</html>

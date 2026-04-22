@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Restaurants - Food Delivery</title>
+	<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+	<div class="container">
+		<div class="card">
+			<h1>Restaurants</h1>
+			<p id="welcome" class="small-text"></p>
+			<div class="nav">
+				<a href="/pages/cart.html">Cart</a>
+				<a href="/pages/orders.html">My Orders</a>
+			</div>
+			<button id="logoutBtn" class="secondary">Logout</button>
+			<div id="msg" class="message"></div>
+		</div>
+
+		<div class="card">
+			<h2 class="section-title">Admin: Add Restaurant</h2>
+			<form id="addRestaurantForm" class="form-grid">
+				<div>
+					<label for="restaurantName">Restaurant Name</label>
+					<input type="text" id="restaurantName" required />
+				</div>
+				<div>
+					<label for="restaurantLocation">Location</label>
+					<input type="text" id="restaurantLocation" required />
+				</div>
+				<div class="full">
+					<label for="restaurantPhone">Phone</label>
+					<input type="text" id="restaurantPhone" />
+				</div>
+				<button type="submit" class="full">Add Restaurant</button>
+			</form>
+			<div id="adminMsg" class="message"></div>
+		</div>
+
+		<div id="restaurantList" class="grid"></div>
+	</div>
+
+	<script src="/js/common.js"></script>
+	<script src="/js/index.js"></script>
+</body>
+</html>

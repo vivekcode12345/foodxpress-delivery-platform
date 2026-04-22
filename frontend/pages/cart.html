@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Cart - Food Delivery</title>
+	<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+	<header class="topbar">
+		<div class="topbar-brand"></div>
+		<nav class="topbar-nav">
+			<a href="/pages/index.html">Restaurants</a>
+			<a data-user-only="true" href="/pages/orders.html">Orders</a>
+			<a data-user-only="true" class="active" href="/pages/cart.html" style="position: relative;">
+				Cart
+				<span id="cartBadge" class="badge" style="position: absolute; top: -8px; right: -12px; background: #e74c3c; color: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold;">0</span>
+			</a>
+			<a id="adminNavLink" href="/pages/admin.html" style="display:none;">Admin</a>
+		</nav>
+		<div class="topbar-actions">
+			<span id="roleBadge" class="role-badge"></span>
+			<button id="logoutBtn" class="secondary topbar-logout">Logout</button>
+		</div>
+	</header>
+
+	<main class="container app-layout">
+		<section class="content-area">
+			<div class="section-head">
+				<h1>My Cart</h1>
+			</div>
+			<div id="msg" class="message"></div>
+			<div id="cartList"></div>
+		</section>
+
+		<aside class="sidebar card">
+			<h2 class="section-title">Checkout</h2>
+			<label for="paymentMethod">Payment Method</label>
+			<select id="paymentMethod">
+				<option value="Cash">Cash</option>
+				<option value="Card">Card</option>
+				<option value="UPI">UPI</option>
+				<option value="NetBanking">NetBanking</option>
+			</select>
+
+			<div class="row" style="margin-top: 12px;">
+				<button id="clearCartBtn" class="secondary">Clear Cart</button>
+				<button id="placeOrderBtn">Place Order</button>
+			</div>
+			<p id="cartTotal" class="food-price" style="margin-top: 12px;">Total: Rs. 0.00</p>
+		</aside>
+	</main>
+
+	<footer class="site-footer">
+		<div><strong>FoodXpress</strong> - Secure checkout with order tracking.</div>
+		<div>Review your cart before placing the final order.</div>
+	</footer>
+
+	<script src="/js/common.js"></script>
+	<script src="/js/cart.js"></script>
+</body>
+</html>

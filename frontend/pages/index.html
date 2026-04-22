@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Restaurants - Food Delivery</title>
+	<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+	<header class="topbar">
+		<div class="topbar-brand"></div>
+		<nav class="topbar-nav">
+			<a class="active" href="/pages/index.html">Home</a>
+			<a data-user-only="true" href="/pages/orders.html">Orders</a>
+			<a data-user-only="true" href="/pages/cart.html" style="position: relative;">
+				Cart
+				<span id="cartBadge" class="badge" style="position: absolute; top: -8px; right: -12px; background: #e74c3c; color: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold;">0</span>
+			</a>
+			<a id="adminNavLink" href="/pages/admin.html" style="display:none;">Admin</a>
+		</nav>
+		<div class="topbar-actions">
+			<span id="roleBadge" class="role-badge"></span>
+			<span id="welcome" class="small-text"></span>
+			<button id="logoutBtn" class="secondary topbar-logout">Logout</button>
+		</div>
+	</header>
+
+	<main class="container app-layout">
+		<aside class="sidebar card">
+			<h2 class="section-title">Filters</h2>
+			<p class="filter-label">CATEGORIES</p>
+			<div class="filter-list">
+				<label><input type="radio" name="category" value="all" checked /> All Restaurants</label>
+				<label><input type="radio" name="category" value="biryani" /> Biryani</label>
+				<label><input type="radio" name="category" value="pizza" /> Pizza</label>
+				<label><input type="radio" name="category" value="burger" /> Burger</label>
+				<label><input type="radio" name="category" value="chinese" /> Chinese</label>
+			</div>
+
+			<hr class="divider" />
+
+			<p class="filter-label">PRICE RANGE (Rs.)</p>
+			<div class="form-grid">
+				<div>
+					<label for="minPriceInput">Min Price</label>
+					<input type="number" id="minPriceInput" placeholder="0" min="0" value="0" />
+				</div>
+				<div>
+					<label for="maxPriceInput">Max Price</label>
+					<input type="number" id="maxPriceInput" placeholder="10000" min="0" value="10000" />
+				</div>
+				<button type="button" id="applyRestaurantPriceFilterBtn" class="full">Search</button>
+			</div>
+
+			<hr class="divider" />
+
+			<section id="adminRestaurantPanel">
+				<h2 class="section-title">Admin: Add Restaurant</h2>
+				<form id="addRestaurantForm" class="form-grid">
+					<div class="full">
+						<label for="restaurantName">Restaurant Name</label>
+						<input type="text" id="restaurantName" placeholder="e.g., Pizza Hut" required />
+					</div>
+					<div class="full">
+						<label for="restaurantLocation">Location</label>
+						<input type="text" id="restaurantLocation" placeholder="e.g., Mumbai" required />
+					</div>
+					<div class="full">
+						<label for="restaurantPhone">Phone</label>
+						<input type="text" id="restaurantPhone" placeholder="9876543210" />
+					</div>
+					<div class="full">
+						<label for="restaurantImage">Restaurant Image (Upload from your system)</label>
+						<input type="file" id="restaurantImage" accept="image/*" />
+					</div>
+					<button type="submit" class="full">Add Restaurant</button>
+				</form>
+				<div id="adminMsg" class="message"></div>
+			</section>
+		</aside>
+
+		<section class="content-area">
+			<div class="section-head">
+				<h1>Featured Restaurants</h1>
+			</div>
+			<div id="msg" class="message"></div>
+			<div id="restaurantList" class="grid"></div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div><strong>FoodXpress</strong> - Fast, simple food delivery management.</div>
+		<div>Need help? Contact support or continue browsing restaurants.</div>
+	</footer>
+
+	<script src="/js/common.js"></script>
+	<script src="/js/index.js"></script>
+</body>
+</html>
