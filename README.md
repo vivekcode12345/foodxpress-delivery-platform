@@ -2,6 +2,17 @@
 
 A full-stack food ordering and delivery tracking system with role-based access for users and admins.
 
+## Screenshots
+
+### Restaurant Browsing
+![Restaurant Page](./screenshots/Screenshot%202026-04-30%20at%205.32.48%20PM.png)
+
+### Menu & Cart
+![Menu Page](./screenshots/Screenshot%202026-04-30%20at%205.33.35%20PM.png)
+
+### Order Management
+![Orders Page](./screenshots/Screenshot%202026-04-30%20at%205.34.08%20PM.png)
+
 ## Tech Stack
 
 - Frontend: HTML, CSS, Vanilla JavaScript
@@ -50,17 +61,6 @@ Check out the live deployment:
 ```text
 https://foodxpress-platform.onrender.com
 ```
-
-## Screenshots
-
-### Restaurant Browsing
-![Restaurant Page](./screenshots/Screenshot%202026-04-30%20at%205.32.48%20PM.png)
-
-### Menu & Cart
-![Menu Page](./screenshots/Screenshot%202026-04-30%20at%205.33.35%20PM.png)
-
-### Order Management
-![Orders Page](./screenshots/Screenshot%202026-04-30%20at%205.34.08%20PM.png)
 
 ## Core Features
 
