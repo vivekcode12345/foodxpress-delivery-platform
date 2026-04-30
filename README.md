@@ -5,13 +5,13 @@ A full-stack food ordering and delivery tracking system with role-based access f
 ## Screenshots
 
 ### Restaurant Browsing
-![Restaurant Page](https://raw.githubusercontent.com/vivekcode12345/foodxpress-platform/main/screenshots/Screenshot%202026-04-30%20at%205.32.48%20PM.png)
+![Restaurant Page](https://raw.githubusercontent.com/vivekcode12345/foodxpress-platform/main/screenshots/home.png)
 
 ### Menu & Cart
-![Menu Page](https://raw.githubusercontent.com/vivekcode12345/foodxpress-platform/main/screenshots/Screenshot%202026-04-30%20at%205.33.35%20PM.png)
+![Menu Page](https://raw.githubusercontent.com/vivekcode12345/foodxpress-platform/main/screenshots/hello.png)
 
 ### Order Management
-![Orders Page](https://raw.githubusercontent.com/vivekcode12345/foodxpress-platform/main/screenshots/Screenshot%202026-04-30%20at%205.34.08%20PM.png)
+![Orders Page](https://raw.githubusercontent.com/vivekcode12345/foodxpress-platform/main/screenshots/Order.png)
 
 ## Tech Stack
 
