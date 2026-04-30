@@ -100,6 +100,32 @@ function applyTopbarRoleContext(user = getCurrentUser()) {
   });
 }
 
+function initTopbarBrandHomeLink() {
+  const brand = document.querySelector('.topbar-brand');
+
+  if (!brand) {
+    return;
+  }
+
+  brand.setAttribute('role', 'link');
+  brand.setAttribute('tabindex', '0');
+  brand.setAttribute('aria-label', 'Go to home page');
+
+  const goHome = () => {
+    window.location.href = '/pages/index.html';
+  };
+
+  brand.addEventListener('click', goHome);
+  brand.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      goHome();
+    }
+  });
+}
+
+initTopbarBrandHomeLink();
+
 function getCart() {
   const cart = readStoredJson('cart', []);
   return Array.isArray(cart) ? cart : [];

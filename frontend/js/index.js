@@ -1,9 +1,7 @@
 const user = requireLogin();
 let allRestaurants = [];
 let selectedCategory = 'all';
-
-let minPriceFilter = 0;
-let maxPriceFilter = 10000;
+let restaurantSortOrder = 'asc';
 
 if (user) {
   applyTopbarRoleContext(user);
@@ -23,30 +21,15 @@ if (user) {
       renderRestaurants();
     });
   });
-
-  const minPriceInput = document.getElementById('minPriceInput');
-  const maxPriceInput = document.getElementById('maxPriceInput');
-  const applyPriceFilterBtn = document.getElementById('applyRestaurantPriceFilterBtn');
+  const sortRestaurantBtn = document.getElementById('sortRestaurantBtn');
   
   // Update cart badge on page load
   updateCartBadgeDisplay();
-  
-  if (minPriceInput) {
-    minPriceInput.addEventListener('change', () => {
-      minPriceFilter = Number(minPriceInput.value) || 0;
-      renderRestaurants();
-    });
-  }
 
-
-  if (applyPriceFilterBtn) {
-    applyPriceFilterBtn.addEventListener('click', () => {
-      renderRestaurants();
-    });
-  }
-  if (maxPriceInput) {
-    maxPriceInput.addEventListener('change', () => {
-      maxPriceFilter = Number(maxPriceInput.value) || 10000;
+  if (sortRestaurantBtn) {
+    sortRestaurantBtn.addEventListener('click', () => {
+      restaurantSortOrder = restaurantSortOrder === 'asc' ? 'desc' : 'asc';
+      sortRestaurantBtn.textContent = restaurantSortOrder === 'asc' ? 'Sort: A-Z' : 'Sort: Z-A';
       renderRestaurants();
     });
   }
@@ -92,12 +75,15 @@ function renderRestaurants() {
 
   const filtered = allRestaurants.filter((restaurant) => {
     const categoryMatch = selectedCategory === 'all' || getRestaurantCategory(restaurant.name) === selectedCategory;
-    const avgPrice = getRestaurantAveragePrice(restaurant.restaurant_id);
-    const priceMatch = avgPrice >= minPriceFilter && avgPrice <= maxPriceFilter;
-    return categoryMatch && priceMatch;
+    return categoryMatch;
   });
 
-  filtered.forEach((restaurant) => {
+  const sortedRestaurants = [...filtered].sort((left, right) => {
+    const comparison = String(left.name || '').localeCompare(String(right.name || ''), undefined, { sensitivity: 'base' });
+    return restaurantSortOrder === 'asc' ? comparison : -comparison;
+  });
+
+  sortedRestaurants.forEach((restaurant) => {
     const foodEmojis = ['🍔', '🍕', '🍜', '🍱', '🌮', '🍛'];
     const emoji = foodEmojis[restaurant.restaurant_id % foodEmojis.length];
     const storedImageUrl = localStorage.getItem(`restaurantImageUrl-${restaurant.restaurant_id}`);
